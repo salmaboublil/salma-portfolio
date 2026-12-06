@@ -13,7 +13,7 @@ const produits = [
         nom: "Italian Pizza",
         categorie: "Food",
         prix: 45,
-        image: "https://images.unsplash.com/photo- pizza-placeholder?w=700",
+        image: "image: "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=700",",
         description: "Une pizza généreuse et délicieuse."
     },
     {
