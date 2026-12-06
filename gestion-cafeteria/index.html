@@ -1,0 +1,91 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NOIR CAFÉ | Order Online</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<nav class="navbar">
+    <a href="#" class="logo">NOIR<span>.</span></a>
+
+    <div class="nav-links">
+        <a href="#home">Accueil</a>
+        <a href="#menu">Notre Menu</a>
+        <a href="#about">À propos</a>
+    </div>
+
+    <button class="cart-btn" onclick="toggleCart()">
+        Panier <span id="cart-count">0</span>
+    </button>
+</nav>
+
+<section class="hero" id="home">
+    <div class="hero-content">
+        <span class="tag">WELCOME TO NOIR CAFÉ</span>
+        <h1>Good Food.<br><em>Good Mood.</em></h1>
+        <p>Découvrez notre sélection de saveurs délicieuses, préparées avec passion pour vous.</p>
+        <a href="#menu" class="main-btn">Découvrir le menu ↗</a>
+    </div>
+
+    <div class="hero-image">
+        <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=900" alt="Café">
+    </div>
+
+    <div class="hero-number">01 / FRESH EXPERIENCE</div>
+</section>
+
+<section class="menu-section" id="menu">
+    <div class="section-heading">
+        <div>
+            <span class="tag">OUR SELECTION</span>
+            <h2>Explore Our <em>Menu</em></h2>
+        </div>
+        <p>Des produits frais, une expérience unique.</p>
+    </div>
+
+    <div class="categories">
+        <button class="category active" onclick="filterProducts('Tous',this)">Tout</button>
+        <button class="category" onclick="filterProducts('Food',this)">Food</button>
+        <button class="category" onclick="filterProducts('Drinks',this)">Drinks</button>
+        <button class="category" onclick="filterProducts('Desserts',this)">Desserts</button>
+    </div>
+
+    <div class="products" id="products"></div>
+</section>
+
+<section class="about" id="about">
+    <span class="tag">THE NOIR EXPERIENCE</span>
+    <h2>More than food.<br><em>It's an experience.</em></h2>
+    <p>Notre mission est de vous offrir un moment délicieux, avec des produits soigneusement sélectionnés et un service rapide.</p>
+</section>
+
+<footer>
+    <a href="#" class="logo">NOIR<span>.</span></a>
+    <p>© 2026 NOIR CAFÉ — All rights reserved.</p>
+</footer>
+
+<div class="cart-overlay" id="cart">
+    <div class="cart-panel">
+        <div class="cart-header">
+            <h2>Mon panier</h2>
+            <button class="close-btn" onclick="toggleCart()">✕</button>
+        </div>
+
+        <div id="cart-items"></div>
+
+        <div class="cart-bottom">
+            <h3>Total <span id="total">0</span> DH</h3>
+            <button class="main-btn checkout" onclick="checkout()">Valider ma commande</button>
+            <p id="message"></p>
+        </div>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
