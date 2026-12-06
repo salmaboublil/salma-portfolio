@@ -40,7 +40,7 @@ const products = [
         name: "Pizza",
         category: "Food",
         price: 55,
-        image: "https://images.unsplash.com/photo-1513104890138-7c749659a591?w=700"
+        image: "pizza2.png"
     }
 ];
 
