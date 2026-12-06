@@ -1,148 +1,147 @@
 
-const products = [
+const produits = [
     {
         id: 1,
-        name: "Espresso",
-        category: "Drinks",
-        price: 18,
-        image: "https://images.unsplash.com/photo-1510707577719-ae7c14805e76?w=700"
+        nom: "Classic Burger",
+        categorie: "Food",
+        prix: 35,
+        image: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=700",
+        description: "Burger savoureux avec des ingrédients frais."
     },
     {
         id: 2,
-        name: "Cappuccino",
-        category: "Drinks",
-        price: 25,
-        image: "https://images.unsplash.com/photo-1534778101976-62847782c213?w=700"
+        nom: "Italian Pizza",
+        categorie: "Food",
+        prix: 45,
+        image: "https://images.unsplash.com/photo- pizza-placeholder?w=700",
+        description: "Une pizza généreuse et délicieuse."
     },
     {
         id: 3,
-        name: "Latte",
-        category: "Drinks",
-        price: 28,
-        image: "https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=700"
+        nom: "Fresh Orange",
+        categorie: "Drinks",
+        prix: 15,
+        image: "https://images.unsplash.com/photo-1613478223719-2ab802602423?w=700",
+        description: "Jus d'orange frais et naturel."
     },
     {
         id: 4,
-        name: "Chocolate Cake",
-        category: "Desserts",
-        price: 35,
-        image: "https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=700"
+        nom: "Cappuccino",
+        categorie: "Drinks",
+        prix: 18,
+        image: "https://images.unsplash.com/photo-1534778101976-62847782c213?w=700",
+        description: "Un café crémeux et réconfortant."
     },
     {
         id: 5,
-        name: "Cheesecake",
-        category: "Desserts",
-        price: 40,
-        image: "https://images.unsplash.com/photo-1533134242443-d4fd215305ad?w=700"
+        nom: "Chocolate Cake",
+        categorie: "Desserts",
+        prix: 22,
+        image: "https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=700",
+        description: "Un dessert riche en chocolat."
     },
     {
         id: 6,
-        name: "Pizza",
-        category: "Food",
-        price: 55,
-        image: "pizza2.png"
+        nom: "Pancakes",
+        categorie: "Desserts",
+        prix: 28,
+        image: "https://images.unsplash.com/photo-1528207776546-365bb710ee93?w=700",
+        description: "Pancakes moelleux avec garniture."
     }
 ];
 
-let cart = [];
+let panier = [];
 
-const productsContainer = document.getElementById("products");
+function afficherProduits(liste) {
+    const container = document.getElementById("products");
+    container.innerHTML = "";
 
-function displayProducts(category = "Tous") {
-    productsContainer.innerHTML = "";
-
-    const filtered = category === "Tous"
-        ? products
-        : products.filter(product => product.category === category);
-
-    filtered.forEach(product => {
-        productsContainer.innerHTML += `
-            <div class="product-card">
-                <img src="${product.image}" alt="${product.name}">
+    liste.forEach(p => {
+        container.innerHTML += `
+            <article class="product">
+                <img src="${p.image}" alt="${p.nom}">
                 <div class="product-info">
-                    <h3>${product.name}</h3>
-                    <p>${product.price} DH</p>
-                    <button onclick="addToCart(${product.id})">
-                        Ajouter au panier
-                    </button>
+                    <small>${p.categorie.toUpperCase()}</small>
+                    <h3>${p.nom}</h3>
+                    <p>${p.description}</p>
+                    <div class="product-bottom">
+                        <span class="price">${p.prix} DH</span>
+                        <button class="add-btn" onclick="ajouter(${p.id})">
+                            + Ajouter
+                        </button>
+                    </div>
                 </div>
-            </div>
+            </article>
         `;
     });
 }
 
-function filterProducts(category, button) {
-    displayProducts(category);
-
-    document.querySelectorAll(".category").forEach(btn => {
-        btn.classList.remove("active");
+function filterProducts(categorie, bouton) {
+    document.querySelectorAll(".category").forEach(b => {
+        b.classList.remove("active");
     });
 
-    button.classList.add("active");
+    bouton.classList.add("active");
+
+    const resultat = categorie === "Tous"
+        ? produits
+        : produits.filter(p => p.categorie === categorie);
+
+    afficherProduits(resultat);
 }
 
-function addToCart(id) {
-    const product = products.find(p => p.id === id);
-    const existing = cart.find(item => item.id === id);
-
-    if (existing) {
-        existing.quantity++;
-    } else {
-        cart.push({ ...product, quantity: 1 });
-    }
-
-    updateCart();
+function ajouter(id) {
+    const produit = produits.find(p => p.id === id);
+    panier.push(produit);
+    afficherPanier();
 }
 
-function removeFromCart(id) {
-    cart = cart.filter(item => item.id !== id);
-    updateCart();
-}
+function afficherPanier() {
+    const container = document.getElementById("cart-items");
+    container.innerHTML = "";
 
-function updateCart() {
-    const cartItems = document.getElementById("cart-items");
-    const totalElement = document.getElementById("total");
-    const countElement = document.getElementById("cart-count");
+    let total = 0;
 
-    cartItems.innerHTML = "";
+    panier.forEach((p, index) => {
+        total += p.prix;
 
-    cart.forEach(item => {
-        cartItems.innerHTML += `
+        container.innerHTML += `
             <div class="cart-item">
-                <span>${item.name} x ${item.quantity}</span>
-                <span>${item.price * item.quantity} DH</span>
-                <button onclick="removeFromCart(${item.id})">
+                <div>
+                    <strong>${p.nom}</strong><br>
+                    <small>${p.prix} DH</small>
+                </div>
+                <button class="remove-btn" onclick="supprimer(${index})">
                     Supprimer
                 </button>
             </div>
         `;
     });
 
-    const total = cart.reduce(
-        (sum, item) => sum + item.price * item.quantity, 0
-    );
+    document.getElementById("total").textContent = total;
+    document.getElementById("cart-count").textContent = panier.length;
+}
 
-    totalElement.textContent = total;
-    countElement.textContent = cart.reduce(
-        (sum, item) => sum + item.quantity, 0
-    );
+function supprimer(index) {
+    panier.splice(index, 1);
+    afficherPanier();
 }
 
 function toggleCart() {
-    document.getElementById("cart").classList.toggle("active");
+    document.getElementById("cart").classList.toggle("show");
 }
 
 function checkout() {
     const message = document.getElementById("message");
 
-    if (cart.length === 0) {
-        message.textContent = "Votre panier est vide !";
+    if (panier.length === 0) {
+        message.textContent = "Votre panier est vide.";
         return;
     }
 
-    message.textContent = "Merci pour votre commande !";
-    cart = [];
-    updateCart();
+    message.textContent = "Commande validée avec succès !";
+    panier = [];
+    afficherPanier();
 }
 
-displayProducts();
+afficherProduits(produits);
